@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>KV Water Solutions | Pure Water, Trusted Service</title>
+  <link rel="icon" type="image/png" href="assets/imgs/logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- SEO -->
@@ -20,36 +21,34 @@
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top premium-navbar">
   <div class="container">
-
-    <!-- BRAND -->
-    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-      <img src="assets/imgs/logo.png" alt="KV Water Solutions Logo" class="logo">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/imgs/logo.png" alt="" class="logo">
       <span class="brand-text">KV Water Solutions</span>
     </a>
 
-    <!-- TOGGLER -->
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    <!-- MENU -->
     <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
-        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="sales.html">Sales</a></li>
         <li class="nav-item"><a class="nav-link" href="service.html">Service</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
         <li class="nav-item">
-          <a class="btn btn-success ms-lg-3" href="https://wa.me/919963710994" target="_blank">
+          <a class="btn btn-success ms-lg-3" href="https://wa.me/919963710994" target="_blank" rel="noopener">
             <i class="bi bi-whatsapp me-1"></i> WhatsApp
           </a>
         </li>
       </ul>
     </div>
-
   </div>
 </nav>
 
+<main>
 <!-- HERO SECTION -->
 <section class="hero-section d-flex align-items-center">
   <div class="container">
@@ -168,9 +167,10 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/919963710994" class="whatsapp-float" target="_blank" aria-label="Chat on WhatsApp">
+<a href="https://wa.me/919963710994" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <i class="bi bi-whatsapp"></i>
 </a>
 
@@ -178,12 +178,12 @@
 <footer class="site-footer">
   <div class="container">
     <div class="row">
-
       <div class="col-md-4 mb-4">
         <h5>KV Water Solutions</h5>
         <p>
           Trusted water purifier sales and services with over 20 years
-          of experience. Serving Hyderabad with honesty and care.
+          of experience. Serving homes and businesses across Hyderabad
+          with honesty and care.
         </p>
       </div>
 
@@ -201,21 +201,19 @@
       <div class="col-md-4 mb-4">
         <h6>Contact</h6>
         <p>
-          📍 Hyderabad & nearby areas<br>
+          📍 Hyderabad &amp; nearby areas<br>
           📞 <a href="tel:+919963710994">+91 99637 10994</a><br>
-          💬 <a href="https://wa.me/919963710994" target="_blank">Chat on WhatsApp</a>
+          💬 <a href="https://wa.me/919963710994" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </p>
       </div>
-
     </div>
 
-    <div class="footer-bottom text-center">
+    <div class="footer-bottom">
       © 2026 KV Water Solutions. All rights reserved.
     </div>
   </div>
 </footer>
 
-<!-- Bootstrap JS -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>

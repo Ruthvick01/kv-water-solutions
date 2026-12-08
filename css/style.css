@@ -1,5 +1,5 @@
 /* =========================================================
-   1) GLOBAL RESET & VARIABLES (INDEX)
+   1) GLOBAL RESET & VARIABLES
 ========================================================= */
 * {
   margin: 0;
@@ -19,13 +19,13 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 110px;
 }
 
 body {
   font-family: "Segoe UI", system-ui, sans-serif;
   background: #ffffff;
   color: var(--text-dark);
-  scroll-padding-top: 110px;
   overflow-x: hidden;
 }
 
@@ -261,36 +261,13 @@ mask:
 /* =========================================================
    3) SERVICE PAGE
 ========================================================= */
-.service-form-card {
-  max-width: 720px;
-  background: #ffffff;
-  border-radius: 28px;
-  padding: 46px 40px;
-  margin: 0 auto;
-  box-shadow: 0 20px 48px rgba(0,0,0,0.12);
-}
-
-.form-submit-wrap {
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
-}
-
-.service-submit-btn {
-  min-width: 240px;
-  padding: 14px 40px;
-  border-radius: 32px;
-  border: none;
-  font-weight: 600;
-  background: linear-gradient(135deg,var(--brand-blue),var(--brand-aqua));
-  color: #ffffff;
-}
-
 /* =========================
-   SERVICE FORM – FINAL UI FIX
+   SERVICE FORM
 ========================= */
 
 .service-form-card {
+  max-width: 720px;
+  margin: 0 auto;
   background: #ffffff;
   border-radius: 28px;
   padding: 46px 40px;
@@ -313,7 +290,7 @@ mask:
   margin-top: 30px;
 }
 
-/* 🔒 LOCKED SUBMIT BUTTON */
+/* Submit button */
 .service-submit-btn {
   appearance: none;
   -webkit-appearance: none;
@@ -356,111 +333,8 @@ mask:
   }
 }
 
-.contact-cards-section {
-  padding: 100px 0 80px;
-  background: linear-gradient(
-    180deg,
-    #ffffff 0%,
-    var(--bg-light) 100%
-  );
-}
-
-/* Card */
-.contact-card {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-
-  background: #ffffff;
-  border-radius: 26px;
-  padding: 44px 32px;
-
-  box-shadow: 0 18px 44px rgba(0,0,0,0.08);
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.contact-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 26px 60px rgba(0,0,0,0.12);
-}
-
-/* Icon */
-.contact-card i {
-  font-size: 36px;
-  color: var(--brand-blue);
-  margin-bottom: 14px;
-}
-
-/* Heading */
-.contact-card h4 {
-  font-size: 21px;
-  font-weight: 700;
-  margin-bottom: 6px;
-  color: var(--text-dark);
-}
-
-/* Text */
-.contact-card p {
-  font-size: 15.5px;
-  color: var(--text-muted);
-  margin-bottom: 26px;
-  line-height: 1.6;
-}
-
-/* Buttons – shared */
-.contact-btn {
-  margin-top: auto;
-  padding: 14px 36px;
-  border-radius: 36px;
-  font-size: 15.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: all 0.25s ease;
-}
-
-/* Primary (WhatsApp) */
-.contact-btn-primary {
-  background: linear-gradient(
-    135deg,
-    var(--brand-blue),
-    var(--brand-aqua)
-  );
-  color: #ffffff;
-  box-shadow: 0 12px 28px rgba(30,136,229,0.35);
-}
-
-.contact-btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 18px 40px rgba(30,136,229,0.45);
-  color: #ffffff;
-}
-
-/* Outline (Call & Service) */
-.contact-btn-outline {
-  border: 2px solid var(--brand-blue);
-  color: var(--brand-blue);
-  background: transparent;
-}
-
-.contact-btn-outline:hover {
-  background: var(--brand-blue);
-  color: #ffffff;
-}
-
-/* Mobile */
-@media (max-width: 768px) {
-  .contact-cards-section {
-    padding: 80px 0 60px;
-  }
-
-  .contact-card {
-    padding: 36px 24px;
-  }
-}
 /* =========================================================
-   5) CONTACT PAGE – HERO STYLE BLEND
+   4) CONTACT PAGE
 ========================================================= */
 
 .contact-cards-section {
@@ -476,7 +350,7 @@ mask:
   );
 }
 
-/* Soft fade to white (same as About page) */
+/* Soft fade to white */
 .contact-cards-section::after {
   content: "";
   position: absolute;
@@ -588,12 +462,80 @@ mask:
 }
 
 /* =========================================================
+   5) ABOUT PAGE
+========================================================= */
+.section-title {
+  font-weight: 800;
+  color: var(--brand-navy);
+}
+
+.about-section {
+  padding: 70px 0;
+}
+
+.about-text {
+  font-size: 17px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+
+.about-card {
+  height: 100%;
+  background: #ffffff;
+  border-radius: 22px;
+  padding: 36px 28px;
+  text-align: center;
+  box-shadow: 0 14px 36px rgba(0,0,0,0.08);
+}
+
+.about-card i,
+.sales-card-header i {
+  display: inline-block;
+  font-size: 38px;
+  color: var(--brand-blue);
+  margin-bottom: 14px;
+}
+
+.about-card h5 {
+  font-weight: 700;
+}
+
+.about-card p {
+  color: var(--text-muted);
+  margin-bottom: 0;
+}
+
+/* =========================================================
+   HOME PAGE IMAGES
+========================================================= */
+.showcase-img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+/* =========================================================
    FOOTER + FLOAT
 ========================================================= */
 .site-footer {
   background: linear-gradient(135deg,#0f3d5e 0%,#092b42 100%);
   color: #e6f2ff;
   padding: 70px 0 28px;
+}
+
+.footer-links {
+  list-style: none;
+  padding: 0;
+}
+
+.site-footer a {
+  color: #e6f2ff;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--brand-aqua);
 }
 
 .footer-bottom {
@@ -625,4 +567,9 @@ mask:
   .hero-card h1 { font-size: 32px; }
   .section-title { font-size: 30px; }
   .navbar-brand .logo { height: 46px; }
+}
+
+@media (max-width: 400px) {
+  .navbar-brand { gap: 10px; }
+  .brand-text { font-size: 18px; }
 }
