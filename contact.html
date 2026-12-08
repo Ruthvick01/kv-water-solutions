@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <title>Contact Us | KV Water Solutions</title>
+  <link rel="icon" type="image/png" href="assets/imgs/logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Call or WhatsApp KV Water Solutions for water purifier sales and service in Hyderabad.">
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,31 +19,38 @@
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top premium-navbar">
   <div class="container">
-    <!-- BRAND -->
-    <a class="navbar-brand d-flex align-items-center" href="index.html">
-  <img src="assets/imgs/logo.png" alt="KV Logo" class="logo">
-  <span class="brand-text">KV Water Solutions</span>
-</a>
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/imgs/logo.png" alt="" class="logo">
+      <span class="brand-text">KV Water Solutions</span>
+    </a>
 
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="sales.html">Sales</a></li>
         <li class="nav-item"><a class="nav-link" href="service.html">Service</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html" aria-current="page">Contact</a></li>
+        <li class="nav-item">
+          <a class="btn btn-success ms-lg-3" href="https://wa.me/919963710994" target="_blank" rel="noopener">
+            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+          </a>
+        </li>
       </ul>
     </div>
   </div>
 </nav>
 
-<!-- HERO -->
+<main>
+<!-- CONTACT CARDS -->
 <section class="contact-cards-section">
   <div class="container">
+    <h1 class="visually-hidden">Contact Us</h1>
     <div class="row g-4 text-center">
 
       <!-- CALL CARD -->
@@ -66,7 +75,7 @@
 
           <a
             href="https://wa.me/919963710994"
-            target="_blank"
+            target="_blank" rel="noopener"
             class="contact-btn contact-btn-primary"
           >
             Chat on WhatsApp
@@ -90,27 +99,26 @@
     </div>
   </div>
 </section>
+</main>
 
 <!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/919963710994" class="whatsapp-float" target="_blank">
+<a href="https://wa.me/919963710994" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <i class="bi bi-whatsapp"></i>
 </a>
+
 <!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="row">
-
-      <!-- BRAND -->
       <div class="col-md-4 mb-4">
         <h5>KV Water Solutions</h5>
         <p>
-          Trusted water purifier sales and services with
-          over 20 years of experience. Serving homes and
-          businesses across Hyderabad with honesty and care.
+          Trusted water purifier sales and services with over 20 years
+          of experience. Serving homes and businesses across Hyderabad
+          with honesty and care.
         </p>
       </div>
 
-      <!-- QUICK LINKS -->
       <div class="col-md-4 mb-4">
         <h6>Quick Links</h6>
         <ul class="footer-links">
@@ -122,26 +130,23 @@
         </ul>
       </div>
 
-      <!-- CONTACT -->
       <div class="col-md-4 mb-4">
         <h6>Contact</h6>
         <p>
-          📍 Hyderabad & nearby areas<br>
+          📍 Hyderabad &amp; nearby areas<br>
           📞 <a href="tel:+919963710994">+91 99637 10994</a><br>
-          💬 <a href="https://wa.me/919963710994" target="_blank">
-            Chat on WhatsApp
-          </a>
+          💬 <a href="https://wa.me/919963710994" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </p>
       </div>
-
     </div>
 
-    <div class="footer-bottom text-center">
+    <div class="footer-bottom">
       © 2026 KV Water Solutions. All rights reserved.
     </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

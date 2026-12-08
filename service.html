@@ -3,7 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <title>Service Booking | KV Water Solutions</title>
+  <link rel="icon" type="image/png" href="assets/imgs/logo.png">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Book water purifier repair, filter change, installation or AMC service in Hyderabad.">
 
   <!-- Bootstrap -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -17,29 +19,34 @@
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-dark fixed-top premium-navbar">
   <div class="container">
-
-    <a class="navbar-brand d-flex align-items-center" href="index.html">
-      <img src="assets/imgs/logo.png" alt="KV Logo" class="logo">
+    <a class="navbar-brand" href="index.html">
+      <img src="assets/imgs/logo.png" alt="" class="logo">
       <span class="brand-text">KV Water Solutions</span>
     </a>
 
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+            aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="sales.html">Sales</a></li>
-        <li class="nav-item"><a class="nav-link active" href="service.html">Service</a></li>
+        <li class="nav-item"><a class="nav-link active" href="service.html" aria-current="page">Service</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
         <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item">
+          <a class="btn btn-success ms-lg-3" href="https://wa.me/919963710994" target="_blank" rel="noopener">
+            <i class="bi bi-whatsapp me-1"></i> WhatsApp
+          </a>
+        </li>
       </ul>
     </div>
-
   </div>
 </nav>
 
+<main>
 <!-- SERVICE HERO + FORM -->
 <section class="service-hero">
   <div class="container text-center">
@@ -53,9 +60,11 @@
 
         <div class="row">
           <div class="col-md-6 mb-3">
+            <label for="name" class="visually-hidden">Full Name</label>
             <input
               id="name"
               name="name"
+              autocomplete="name"
               class="form-control"
               placeholder="Full Name"
               required
@@ -63,10 +72,14 @@
           </div>
 
           <div class="col-md-6 mb-3">
+            <label for="phone" class="visually-hidden">Phone Number</label>
             <input
               id="phone"
               name="phone"
               type="tel"
+              inputmode="tel"
+              autocomplete="tel"
+              maxlength="16"
               class="form-control"
               placeholder="Phone Number"
               required
@@ -75,6 +88,7 @@
         </div>
 
         <div class="mb-3">
+          <label for="service" class="visually-hidden">Service Type</label>
           <select
             id="service"
             name="service"
@@ -91,6 +105,7 @@
         </div>
 
         <div class="mb-3">
+          <label for="issue" class="visually-hidden">Describe the issue</label>
           <textarea
             id="issue"
             name="issue"
@@ -102,6 +117,7 @@
         </div>
 
         <div class="mb-3">
+          <label for="address" class="visually-hidden">Address</label>
           <textarea
             id="address"
             name="address"
@@ -123,94 +139,30 @@
           </button>
         </div>
 
-        <!-- STATUS MESSAGES -->
-        <p id="successMessage" class="text-success fw-semibold mt-3 d-none">
-          ✅ Service request submitted successfully!
-        </p>
-
-        <p id="errorMessage" class="text-danger fw-semibold mt-3 d-none">
-          ❌ Something went wrong. Please try again.
-        </p>
+        <!-- STATUS MESSAGE -->
+        <p id="formStatus" class="fw-semibold mt-3 mb-0" role="status" aria-live="polite"></p>
 
       </form>
     </div>
   </div>
 </section>
+</main>
 
 <!-- WHATSAPP FLOAT -->
-<a href="https://wa.me/919963710994" class="whatsapp-float" target="_blank">
+<a href="https://wa.me/919963710994" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
   <i class="bi bi-whatsapp"></i>
 </a>
 
-<!-- JS -->
-<script>
-const SCRIPT_URL =
-  "https://script.google.com/macros/s/AKfycbznIkznu-bxZXx9IL1In2cSLZUnE3HtX9wij2Hof40a8lali4sdHKkmvt1iaCsyCy371A/exec";
-
-const WHATSAPP_NUMBER = "919963710994"; // ONLY digits
-
-const form = document.getElementById("serviceForm");
-
-form.addEventListener("submit", function (e) {
-  e.preventDefault();
-
-  const nameVal = document.getElementById("name").value.trim();
-  const phoneVal = document.getElementById("phone").value.trim();
-  const serviceVal = document.getElementById("service").value;
-  const issueVal = document.getElementById("issue").value.trim();
-  const addressVal = document.getElementById("address").value.trim();
-
-  if (!nameVal || !phoneVal || !serviceVal || !issueVal || !addressVal) {
-    alert("Please fill all fields");
-    return;
-  }
-
-  const data = {
-    name: nameVal,
-    phone: phoneVal,
-    service: serviceVal,
-    issue: issueVal,
-    address: addressVal
-  };
-
-  // Save to Google Sheets
-  fetch(SCRIPT_URL, {
-    method: "POST",
-    body: JSON.stringify(data)
-  });
-
-  // WhatsApp message
-const WHATSAPP_NUMBER = "919963710994";
-
-const message =
-`Service Request
-
-Name: ${nameVal}
-Phone: ${phoneVal}
-Service: ${serviceVal}
-Issue: ${issueVal}
-Address: ${addressVal}`;
-
-const whatsappURL =
-  "https://api.whatsapp.com/send?phone=" + WHATSAPP_NUMBER +
-  "&text=" + encodeURIComponent(message);
-
-window.open(whatsappURL, "_blank");
-
-
-  form.reset();
-});
-</script>
 <!-- FOOTER -->
 <footer class="site-footer">
   <div class="container">
     <div class="row">
-
       <div class="col-md-4 mb-4">
         <h5>KV Water Solutions</h5>
         <p>
           Trusted water purifier sales and services with over 20 years
-          of experience. Serving homes and businesses across Hyderabad.
+          of experience. Serving homes and businesses across Hyderabad
+          with honesty and care.
         </p>
       </div>
 
@@ -228,22 +180,21 @@ window.open(whatsappURL, "_blank");
       <div class="col-md-4 mb-4">
         <h6>Contact</h6>
         <p>
-          📍 Hyderabad & nearby areas<br>
+          📍 Hyderabad &amp; nearby areas<br>
           📞 <a href="tel:+919963710994">+91 99637 10994</a><br>
-          💬 <a href="https://wa.me/919963710994" target="_blank">
-            Chat on WhatsApp
-          </a>
+          💬 <a href="https://wa.me/919963710994" target="_blank" rel="noopener">Chat on WhatsApp</a>
         </p>
       </div>
-
     </div>
 
-    <div class="footer-bottom text-center">
+    <div class="footer-bottom">
       © 2026 KV Water Solutions. All rights reserved.
     </div>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/service.js"></script>
+
 </body>
 </html>
